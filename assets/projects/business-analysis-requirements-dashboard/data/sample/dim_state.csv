@@ -1,0 +1,30 @@
+state_key,state_name,region,is_union_territory,branch_locator_listed,locator_display_name,locator_source,locator_page_last_updated
+1,Andhra Pradesh,South,False,True,Andhra Pradesh,https://www.axismaxlife.com/branches,2026-06-24
+2,Assam,East,False,True,Assam,https://www.axismaxlife.com/branches,2026-06-24
+3,Bihar,East,False,True,Bihar,https://www.axismaxlife.com/branches,2026-06-24
+4,Chhattisgarh,Central,False,True,Chattisgarh,https://www.axismaxlife.com/branches,2026-06-24
+5,Delhi,North,True,True,Delhi,https://www.axismaxlife.com/branches,2026-06-24
+6,Goa,West,False,True,Goa,https://www.axismaxlife.com/branches,2026-06-24
+7,Gujarat,West,False,True,Gujarat,https://www.axismaxlife.com/branches,2026-06-24
+8,Haryana,North,False,True,Haryana,https://www.axismaxlife.com/branches,2026-06-24
+9,Himachal Pradesh,North,False,True,Himachal Pradesh,https://www.axismaxlife.com/branches,2026-06-24
+10,Jharkhand,East,False,True,Jharkhand,https://www.axismaxlife.com/branches,2026-06-24
+11,Karnataka,South,False,True,Karnataka,https://www.axismaxlife.com/branches,2026-06-24
+12,Kerala,South,False,True,Kerala,https://www.axismaxlife.com/branches,2026-06-24
+13,Madhya Pradesh,Central,False,True,Madhya Pradesh,https://www.axismaxlife.com/branches,2026-06-24
+14,Maharashtra,West,False,True,Maharashtra,https://www.axismaxlife.com/branches,2026-06-24
+15,Odisha,East,False,True,Orissa,https://www.axismaxlife.com/branches,2026-06-24
+16,Punjab,North,False,True,Punjab,https://www.axismaxlife.com/branches,2026-06-24
+17,Rajasthan,North,False,True,Rajasthan,https://www.axismaxlife.com/branches,2026-06-24
+18,Tamil Nadu,South,False,True,Tamil Nadu,https://www.axismaxlife.com/branches,2026-06-24
+19,Telangana,South,False,True,Telangana,https://www.axismaxlife.com/branches,2026-06-24
+20,Uttar Pradesh,North,False,True,Uttar Pradesh,https://www.axismaxlife.com/branches,2026-06-24
+21,Uttarakhand,North,False,True,Uttarakhand,https://www.axismaxlife.com/branches,2026-06-24
+22,West Bengal,East,False,True,West Bengal,https://www.axismaxlife.com/branches,2026-06-24
+23,Jammu and Kashmir,North,True,True,Jammu & Kashmir,https://www.axismaxlife.com/branches,2026-06-24
+24,Chandigarh,North,True,True,Chandigarh,https://www.axismaxlife.com/branches,2026-06-24
+25,Puducherry,South,True,True,Puducherry,https://www.axismaxlife.com/branches,2026-06-24
+26,Sikkim,East,False,True,Sikkim,https://www.axismaxlife.com/branches,2026-06-24
+27,Nagaland,East,False,True,Nagaland,https://www.axismaxlife.com/branches,2026-06-24
+28,Tripura,East,False,True,Tripura,https://www.axismaxlife.com/branches,2026-06-24
+29,Meghalaya,East,False,True,Meghalaya,https://www.axismaxlife.com/branches,2026-06-24

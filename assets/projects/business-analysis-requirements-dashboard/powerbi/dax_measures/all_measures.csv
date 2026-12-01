@@ -1,0 +1,124 @@
+Name,Expression
+"Requirements Logged","
+COUNTROWS ( 'fact_requirement' )
+"
+"Active Requirements","
+CALCULATE (
+    [Requirements Logged],
+    'dim_status'[status_name]
+        IN {
+            ""New"",
+            ""In Discovery"",
+            ""In Analysis"",
+            ""In Review"",
+            ""On Hold""
+        }
+)
+"
+"Rework Count","
+CALCULATE (
+    [Requirements Logged],
+    'fact_requirement'[rework_flag] = TRUE()
+)
+"
+"Rework Rate","
+DIVIDE (
+    [Rework Count],
+    [Requirements Logged],
+    0
+)
+"
+"Average Cycle Time (Days)","
+AVERAGE (
+    'fact_requirement'[cycle_time_days]
+)
+"
+"Average Days to Close","
+AVERAGE (
+    'fact_requirement'[days_to_close]
+)
+"
+"Delivered Requirements","
+CALCULATE (
+    [Requirements Logged],
+    'dim_status'[status_name] = ""Delivered""
+)
+"
+"Delivered Rate","
+DIVIDE (
+    [Delivered Requirements],
+    [Requirements Logged],
+    0
+)
+"
+"Stakeholder Interactions","
+COUNTROWS (
+    'fact_interaction'
+)
+"
+"Interaction Hours","
+DIVIDE (
+    SUM ( 'fact_interaction'[duration_minutes] ),
+    60,
+    0
+)
+"
+"Average Interaction Minutes","
+AVERAGE (
+    'fact_interaction'[duration_minutes]
+)
+"
+"Follow-up Interactions","
+CALCULATE (
+    [Stakeholder Interactions],
+    'fact_interaction'[follow_up_required] = TRUE()
+)
+"
+"Follow-up Rate","
+DIVIDE (
+    [Follow-up Interactions],
+    [Stakeholder Interactions],
+    0
+)
+"
+"BRD Versions","
+COUNTROWS (
+    'fact_brd'
+)
+"
+"Approved BRD Versions","
+CALCULATE (
+    [BRD Versions],
+    'fact_brd'[document_status] = ""Approved""
+)
+"
+"Approved BRD Version Share","
+DIVIDE (
+    [Approved BRD Versions],
+    [BRD Versions],
+    0
+)
+"
+"Returned BRD Versions","
+CALCULATE (
+    [BRD Versions],
+    'fact_brd'[document_status] = ""Returned for Changes""
+)
+"
+"Average BRD Review Days","
+CALCULATE(
+    DIVIDE(
+        SUM('fact_brd'[review_cycle_days]),
+        COUNT('fact_brd'[review_cycle_days])
+    ),
+    'fact_brd'[document_status] IN {
+        ""Approved"",
+        ""Returned for Changes""
+    }
+)
+"
+"BRD Change Requests","
+SUM (
+    'fact_brd'[change_request_count]
+)
+"

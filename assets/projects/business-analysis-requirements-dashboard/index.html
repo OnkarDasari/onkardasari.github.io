@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Business Analysis and Requirements Management Dashboard using SQL, Google BigQuery, Power BI and DAX. Explore requirements performance, stakeholder engagement and BRD analytics.">
+
+  <title>Business Analysis & Requirements Management | Onkar Dasari</title>
+
+  <style>
+    :root {
+      --navy: #101b35;
+      --navy-2: #172746;
+      --blue: #3978f6;
+      --blue-light: #eaf1ff;
+      --ink: #172033;
+      --muted: #647087;
+      --line: #e6eaf1;
+      --surface: #ffffff;
+      --soft: #f5f7fb;
+      --radius: 18px;
+      --shadow: 0 14px 40px rgba(20,35,65,.07);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--soft);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      color: white;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(57,120,246,.3), transparent 28%),
+        linear-gradient(135deg, var(--navy), var(--navy-2));
+      padding: 72px 0 64px;
+    }
+
+    .eyebrow {
+      color: #b9ccf8;
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 850px;
+      margin: 18px 0;
+      font-size: clamp(2.2rem, 5vw, 3.7rem);
+      line-height: 1.1;
+      letter-spacing: -.045em;
+    }
+
+    .hero p {
+      max-width: 760px;
+      color: #d3dced;
+      font-size: 1.08rem;
+    }
+
+    .chips, .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 24px;
+    }
+
+    .chip {
+      padding: 7px 12px;
+      color: #e7efff;
+      border: 1px solid rgba(220,232,255,.22);
+      border-radius: 999px;
+      background: rgba(255,255,255,.07);
+      font-size: .8rem;
+      font-weight: 650;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 17px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .9rem;
+      transition: .2s ease;
+    }
+
+    .btn-primary {
+      color: white;
+      background: var(--blue);
+    }
+
+    .btn-primary:hover { background: #2865dc; }
+
+    .btn-outline {
+      color: white;
+      border: 1px solid rgba(255,255,255,.35);
+    }
+
+    .btn-outline:hover { background: rgba(255,255,255,.1); }
+
+    main { padding: 38px 0 70px; }
+
+    section { margin-top: 26px; }
+
+    .panel {
+      padding: clamp(22px, 4vw, 36px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .section-kicker {
+      margin: 0 0 7px;
+      color: var(--blue);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: -.025em;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 1.05rem;
+    }
+
+    p { color: var(--muted); }
+
+    .intro { max-width: 850px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .info-card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: white;
+      min-width: 0;
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: .94rem;
+    }
+
+    .icon {
+      display: inline-grid;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 12px;
+      place-items: center;
+      color: var(--blue);
+      border-radius: 10px;
+      background: var(--blue-light);
+      font-weight: 800;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 13px;
+      margin-top: 22px;
+    }
+
+    .stat {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fbfcff;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--navy);
+      font-size: 1.65rem;
+      line-height: 1.2;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .dashboard-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .live-label {
+      flex: 0 0 auto;
+      padding: 7px 11px;
+      color: #176b48;
+      background: #e9f8f0;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 750;
+    }
+
+    .embed-frame {
+      width: 100%;
+      height: clamp(620px, 72vw, 790px);
+      overflow: hidden;
+      border: 1px solid #e4e9f2;
+      border-radius: 12px;
+      background: #f8faff;
+    }
+
+    .embed-frame iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .embed-note {
+      margin: 12px 2px 0;
+      font-size: .8rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      margin-top: 24px;
+    }
+
+    .shot {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: white;
+    }
+
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #f2f4f8;
+    }
+
+    .shot-caption { padding: 16px 18px; }
+
+    .shot-caption p {
+      margin: 0;
+      font-size: .88rem;
+    }
+
+    .architecture {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .arch-band {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfcff;
+    }
+
+    .arch-label {
+      margin: 0 0 12px;
+      color: var(--blue);
+      font-size: .73rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .arch-nodes {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .arch-node {
+      padding: 12px;
+      border: 1px solid #dfe6f2;
+      border-radius: 10px;
+      background: white;
+      min-width: 0;
+    }
+
+    .arch-node strong {
+      display: block;
+      color: var(--navy);
+      font-size: .88rem;
+      overflow-wrap: anywhere;
+    }
+
+    .arch-node span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: .76rem;
+    }
+
+    .arch-arrow {
+      text-align: center;
+      color: var(--blue);
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .file-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .file-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+    }
+
+    .file-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: .9rem;
+    }
+
+    .file-item span {
+      display: block;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .file-item a {
+      flex: 0 0 auto;
+      color: var(--blue);
+      font-size: .84rem;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .file-item a:hover { text-decoration: underline; }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .step {
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--soft);
+    }
+
+    .step-number {
+      display: inline-grid;
+      width: 28px;
+      height: 28px;
+      margin-bottom: 10px;
+      place-items: center;
+      color: white;
+      border-radius: 8px;
+      background: var(--blue);
+      font-size: .8rem;
+      font-weight: 800;
+    }
+
+    .step p { margin: 0; font-size: .9rem; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--navy);
+      background: #f8faff;
+    }
+
+    td { color: var(--muted); }
+
+    td a {
+      color: var(--blue);
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    td a:hover { text-decoration: underline; }
+
+    .recommendation {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fbfcff;
+    }
+
+    .recommendation p { margin-bottom: 0; }
+
+    .skills { margin-top: 16px; }
+
+    .skill {
+      padding: 8px 12px;
+      color: #34425d;
+      border: 1px solid #dfe6f2;
+      border-radius: 9px;
+      background: #f8faff;
+      font-size: .84rem;
+      font-weight: 650;
+    }
+
+    .disclaimer {
+      padding: 16px 18px;
+      border-left: 4px solid var(--blue);
+      border-radius: 8px;
+      background: #f5f8ff;
+      color: #4b5b76;
+      font-size: .88rem;
+    }
+
+    footer {
+      padding: 24px 0;
+      color: #aebbd0;
+      background: var(--navy);
+      text-align: center;
+      font-size: .85rem;
+    }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .hero { padding: 50px 0 44px; }
+      .grid, .workflow { grid-template-columns: 1fr; }
+      .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .arch-nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dashboard-head { align-items: flex-start; flex-direction: column; }
+      .embed-frame { height: 680px; }
+      .file-item { align-items: flex-start; }
+    }
+
+    @media (max-width: 430px) {
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+      .arch-nodes { grid-template-columns: 1fr; }
+    }
+
+
+
+  </style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Business Intelligence · Portfolio Project</div>
+
+    <h1>Business Analysis &amp; Requirements Management Dashboard</h1>
+
+    <p>
+      An end-to-end business intelligence project analysing requirements
+      management, stakeholder engagement and Business Requirements Document
+      (BRD) performance using SQL, Google BigQuery, Power BI and DAX.
+    </p>
+
+    <div class="chips">
+      <span class="chip">SQL</span>
+      <span class="chip">Google BigQuery</span>
+      <span class="chip">Power BI</span>
+      <span class="chip">DAX</span>
+      <span class="chip">Data Modelling</span>
+      <span class="chip">Business Analysis</span>
+    </div>
+
+    <div class="hero-links">
+      <a class="btn btn-primary" href="#live-dashboard">Explore Dashboard</a>
+      <a class="btn btn-outline"
+         href="powerbi/Business_Analysis_Dashboard.pbix"
+         download>Download PBIX</a>
+      <a class="btn btn-outline" href="#technical-docs">View Documentation</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- PROJECT OVERVIEW -->
+  <section class="panel" id="overview">
+    <p class="section-kicker">Project overview</p>
+    <h2>Turning operational data into actionable insights</h2>
+
+    <p class="intro">
+      Requirements management involves coordinating business requests,
+      prioritising work, tracking delivery progress, reviewing BRDs and
+      maintaining stakeholder alignment. This project explores how
+      operational data can be transformed into actionable reporting
+      through an integrated business intelligence solution.
+    </p>
+
+    <div class="grid">
+      <article class="info-card">
+        <span class="icon">01</span>
+        <h3>Requirements management</h3>
+        <p>
+          Analyse requirement volume, lifecycle distribution, priority,
+          rework and average cycle time across departments and requirement types.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <span class="icon">02</span>
+        <h3>Stakeholder engagement</h3>
+        <p>
+          Examine interaction volume, communication channels, stakeholder
+          roles, discussion outcomes and follow-up activity.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <span class="icon">03</span>
+        <h3>BRD review performance</h3>
+        <p>
+          Track document versions, review turnaround, approval outcomes
+          and change requests across departments.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <span class="icon">04</span>
+        <h3>Interactive reporting</h3>
+        <p>
+          Explore operational KPIs through Power BI visuals, slicers,
+          filters and DAX-based calculations.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- KPI SNAPSHOT -->
+  <section class="panel">
+    <p class="section-kicker">Dataset snapshot</p>
+    <h2>Operational metrics at a glance</h2>
+
+    <p class="intro">
+      Selected metrics from the synthetic dataset used in the dashboard.
+    </p>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <strong>30,000</strong>
+        <span>Requirements logged</span>
+      </div>
+      <div class="stat">
+        <strong>18,000</strong>
+        <span>Active requirements (approx.)</span>
+      </div>
+      <div class="stat">
+        <strong>11.8%</strong>
+        <span>Requirement rework rate</span>
+      </div>
+      <div class="stat">
+        <strong>8.5 days</strong>
+        <span>Average requirement cycle time</span>
+      </div>
+      <div class="stat">
+        <strong>112,000</strong>
+        <span>Stakeholder interactions</span>
+      </div>
+      <div class="stat">
+        <strong>19.9%</strong>
+        <span>Interaction follow-up rate</span>
+      </div>
+      <div class="stat">
+        <strong>52.6 min</strong>
+        <span>Average interaction duration</span>
+      </div>
+      <div class="stat">
+        <strong>5.5 days</strong>
+        <span>Average BRD review turnaround</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE POWER BI REPORT -->
+  <section class="panel" id="live-dashboard">
+    <div class="dashboard-head">
+      <div>
+        <p class="section-kicker">Live Power BI report</p>
+        <h2>Explore the interactive dashboard</h2>
+        <p>
+          Navigate between report pages and use slicers and visual
+          interactions to explore the analysis.
+        </p>
+      </div>
+      <span class="live-label">Interactive report</span>
+    </div>
+
+    <div class="embed-frame">
+      <iframe
+        title="Business Analysis and Requirements Management Dashboard"
+        src="https://app.powerbi.com/view?r=eyJrIjoiMTg4MmRlODEtZjU3MS00ODVkLTliMGUtNzExNjQxOTM3YWFiIiwidCI6ImI4YzQzZjYxLWQ5MWEtNGU1MS04YTUyLWM0MDVkMzU5NGY5ZSJ9"
+        allowfullscreen="true"
+        loading="lazy">
+      </iframe>
+    </div>
+
+    <p class="embed-note">
+      The report is embedded using Power BI Publish to web. The embedded
+      report is publicly accessible; do not use this publishing method
+      for confidential or personally identifiable data.
+    </p>
+  </section>
+
+  <!-- SCREENSHOTS -->
+  <section class="panel" id="screenshots">
+    <p class="section-kicker">Dashboard preview</p>
+    <h2>Three perspectives on operational performance</h2>
+
+    <p class="intro">
+      The report is organised into three pages, each focusing on a
+      different aspect of requirements and business analysis.
+    </p>
+
+    <div class="gallery">
+      <article class="shot">
+        <img src="screenshots/overview.png"
+             alt="Business Analysis Overview dashboard"
+             loading="lazy">
+        <div class="shot-caption">
+          <h3>01 · Business Analysis Overview</h3>
+          <p>
+            High-level operational KPIs, requirement lifecycle,
+            stakeholder activity and overall performance indicators.
+          </p>
+        </div>
+      </article>
+
+      <article class="shot">
+        <img src="screenshots/requirements.png"
+             alt="Requirements Analysis dashboard"
+             loading="lazy">
+        <div class="shot-caption">
+          <h3>02 · Requirements Analysis</h3>
+          <p>
+            Requirement priority, lifecycle status, rework patterns,
+            requirement types and departmental cycle-time comparisons.
+          </p>
+        </div>
+      </article>
+
+      <article class="shot">
+        <img src="screenshots/stakeholder-brd.png"
+             alt="Stakeholder and BRD Performance dashboard"
+             loading="lazy">
+        <div class="shot-caption">
+          <h3>03 · Stakeholder &amp; BRD Performance</h3>
+          <p>
+            Stakeholder interaction channels, role distribution,
+            interaction outcomes, follow-ups and BRD review performance.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section class="panel" id="architecture">
+    <p class="section-kicker">Data architecture</p>
+    <h2>Dimensional model &amp; reporting pipeline</h2>
+
+    <p class="intro">
+      The reporting model is organised around three fact tables,
+      supported by descriptive dimension tables. Each fact table
+      represents a distinct business-process activity.
+    </p>
+
+    <div class="architecture">
+      <div class="arch-band">
+        <p class="arch-label">Fact tables</p>
+        <div class="arch-nodes">
+          <div class="arch-node">
+            <strong>fact_requirement</strong>
+            <span>One record per requirement</span>
+          </div>
+          <div class="arch-node">
+            <strong>fact_brd</strong>
+            <span>One record per BRD version</span>
+          </div>
+          <div class="arch-node">
+            <strong>fact_interaction</strong>
+            <span>One record per stakeholder interaction</span>
+          </div>
+          <div class="arch-node">
+            <strong>DAX measures</strong>
+            <span>Operational KPI calculations</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-arrow">↓ described and filtered by ↓</div>
+
+      <div class="arch-band">
+        <p class="arch-label">Dimension tables</p>
+        <div class="arch-nodes">
+          <div class="arch-node"><strong>dim_date</strong><span>Calendar and reporting periods</span></div>
+          <div class="arch-node"><strong>dim_department</strong><span>Department classifications</span></div>
+          <div class="arch-node"><strong>dim_state</strong><span>State and regional attributes</span></div>
+          <div class="arch-node"><strong>dim_channel</strong><span>Interaction channels</span></div>
+          <div class="arch-node"><strong>dim_employee</strong><span>Employee attributes</span></div>
+          <div class="arch-node"><strong>dim_level</strong><span>Employee levels</span></div>
+          <div class="arch-node"><strong>dim_stakeholder_role</strong><span>Stakeholder roles</span></div>
+          <div class="arch-node"><strong>dim_requirement_type</strong><span>Requirement classifications</span></div>
+          <div class="arch-node"><strong>dim_status</strong><span>Requirement lifecycle statuses</span></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="embed-note">
+      Fact-table grains are intentionally different. Requirement,
+      BRD-version and interaction metrics should be aggregated at
+      their respective grains to avoid double-counting when combining
+      data across one-to-many relationships.
+    </p>
+  </section>
+
+  <!-- SQL SCRIPTS -->
+<section class="panel" id="sql">
+  <p class="section-kicker">Google BigQuery · SQL</p>
+  <h2>SQL analysis &amp; analytical queries</h2>
+  <p class="intro">The eight queries below cover the project's core analytical work. Expand any query to inspect the complete SQL directly on this page.</p>
+  <p class="resource-note">The queries use the project dataset <strong>i-matrix-512705-v3.Axis</strong>. They are presented here as readable source code; no separate SQL-file page is required.</p>
+  <div class="resource-section">
+    <details class="resource-group"><summary>01_requirements_overview.sql<span>Requirements overview</span></summary>
+      <div class="resource-body"><p>Requirement volume, active workload, rework rate, average cycle time and lifecycle distribution.</p><span class="code-label">BigQuery SQL</span><pre class="code-block"><code>-- Business question: What is the overall requirement volume, active workload,
+-- rework rate, average cycle time, and lifecycle distribution?
+-- Assumes one row per requirement_key in fact_requirement.
+
+WITH requirement_base AS (
+  SELECT
+    r.requirement_key,
+    s.status_name,
+    r.rework_flag,
+    r.cycle_time_days
+  FROM `i-matrix-512705-v3.Axis.fact_requirement` AS r
+  LEFT JOIN `i-matrix-512705-v3.Axis.dim_status` AS s
+    ON r.status_key = s.status_key
+)
+SELECT
+  COUNT(*) AS requirements_logged,
+  COUNTIF(status_name IN (
+    &#x27;New&#x27;, &#x27;In Discovery&#x27;, &#x27;In Analysis&#x27;, &#x27;In Review&#x27;, &#x27;On Hold&#x27;
+  )) AS active_requirements,
+  COUNTIF(rework_flag) AS rework_count,
+  SAFE_DIVIDE(COUNTIF(rework_flag), COUNT(*)) AS rework_rate,
+  AVG(cycle_time_days) AS average_cycle_time_days
+FROM requirement_base;
+
+-- Lifecycle distribution
+SELECT
+  s.status_name,
+  COUNT(*) AS requirement_count,
+  SAFE_DIVIDE(COUNT(*), SUM(COUNT(*)) OVER ()) AS share_of_requirements
+FROM `i-matrix-512705-v3.Axis.fact_requirement` AS r
+LEFT JOIN `i-matrix-512705-v3.Axis.dim_status` AS s
+  ON r.status_key = s.status_key
+GROUP BY s.status_name
+ORDER BY requirement_count DESC;</code></pre></div>
+    </details>
+    <details class="resource-group"><summary>02_requirement_analysis.sql<span>Requirement analysis</span></summary>
+      <div class="resource-body"><p>Priority mix, rework by requirement type, cycle time by department and requirement volume by state.</p><span class="code-label">BigQuery SQL</span><pre class="code-block"><code>-- Business question: How do requirement priority, type, department,
+-- geography, and cycle time vary?
+
+-- Priority mix
+SELECT
+  priority,
+  COUNT(*) AS requirement_count,
+  SAFE_DIVIDE(COUNT(*), SUM(COUNT(*)) OVER ()) AS priority_share
+FROM `i-matrix-512705-v3.Axis.fact_requirement`
+GROUP BY priority
+ORDER BY requirement_count DESC;
+
+-- Rework rate by requirement type
+SELECT
+  t.requirement_type,
+  COUNT(*) AS total_requirements,
+  COUNTIF(r.rework_flag) AS reworked_requirements,
+  SAFE_DIVIDE(COUNTIF(r.rework_flag), COUNT(*)) AS rework_rate
+FROM `i-matrix-512705-v3.Axis.fact_requirement` AS r
+LEFT JOIN `i-matrix-512705-v3.Axis.dim_requirement_type` AS t
+  ON r.requirement_type_key = t.requirement_type_key
+GROUP BY t.requirement_type
+ORDER BY rework_rate DESC;
+
+-- Average cycle time by department
+SELECT
+  d.department_name,
+  COUNT(*) AS requirement_count,
+  AVG(r.cycle_time_days) AS average_cycle_time_days
+FROM `i-matrix-512705-v3.Axis.fact_requirement` AS r
+LEFT JOIN `i-matrix-512705-v3.Axis.dim_department` AS d
+  ON r.department_key = d.department_key
+GROUP BY d.department_name
+ORDER BY average_cycle_time_days DESC;
+
+-- Requirement volume by state
+SELECT
+  s.state_name,
+  s.region,
+  COUNT(*) AS requirement_count
+FROM `i-matrix-512705-v3.Axis.fact_requirement` AS r
+LEFT JOIN `i-matrix-512705-v3.Axis.dim_state` AS s
+  ON r.state_key = s.state_key
+GROUP BY s.state_name, s.region
+ORDER BY requirement_count DESC;</code></pre></div>
+    </details>
+    <details class="resource-group"><summary>03_brd_review_analysis.sql<span>BRD review analysis</span></summary>
+      <div class="resource-body"><p>BRD status distribution, completed review duration and departmental turnaround.</p><span class="code-label">BigQuery SQL</span><pre class="code-block"><code>-- Business question: How many BRD versions are in each status,
+-- how long do completed reviews take, and how much rework is recorded?
+-- &quot;Completed review&quot; follows the DAX measure definition:
+-- Approved or Returned for Changes, with non-NULL review_cycle_days.
+
+SELECT
+  document_status,
+  COUNT(*) AS brd_versions,
+  AVG(review_cycle_days) AS average_review_days,
+  SUM(change_request_count) AS total_change_requests
+FROM `i-matrix-512705-v3.Axis.fact_brd`
+GROUP BY document_status
+ORDER BY brd_versions DESC;
+
+-- Average BRD review days using the same status filter as the DAX measure
+SELECT
+  SAFE_DIVIDE(
+    SUM(review_cycle_days),
+    COUNT(review_cycle_days)
+  ) AS average_brd_review_days
+FROM `i-matrix-512705-v3.Axis.fact_brd`
+WHERE document_status IN (&#x27;Approved&#x27;, &#x27;Returned for Changes&#x27;);
+
+-- Review turnaround by department
+SELECT
+  d.department_name,
+  COUNTIF(
+    b.document_status IN (&#x27;Approved&#x27;, &#x27;Returned for Changes&#x27;)
+    AND b.review_cycle_days IS NOT NULL
+  ) AS completed_review_versions,
+  SAFE_DIVIDE(
+    SUM(IF(
+      b.document_status IN (&#x27;Approved&#x27;, &#x27;Returned for Changes&#x27;),
+      b.review_cycle_days,
+      NULL
+    )),
+    COUNTIF(
+      b.document_status IN (&#x27;Approved&#x27;, &#x27;Returned for Changes&#x27;)
+      AND b.review_cycle_days IS NOT NULL
+    )
+  ) AS average_brd_review_days
+FROM `i-matrix-512705-v3.Axis.fact_brd` AS b
+LEFT JOIN `i-matrix-512705-v3.Axis.dim_department` AS d
+  ON b.department_key = d.department_key
+GROUP BY d.department_name
+ORDER BY average_brd_review_days DESC;</code></pre></div>
+    </details>
+    <details class="resource-group"><summary>04_stakeholder_interaction_analysis.sql<span>Stakeholder interaction analysis</span></summary>
+      <div class="resource-body"><p>Interaction activity by role and channel, outcomes, duration and follow-up KPIs.</p><span class="code-label">BigQuery SQL</span><pre class="code-block"><code>-- Business question: How are stakeholder interactions distributed
+-- by role, channel, and outcome?
+
+-- Interactions by stakeholder role
+SELECT
+  sr.role_name,
+  COUNT(*) AS total_interactions,
+  AVG(i.duration_minutes) AS average_duration_minutes,
+  COUNTIF(i.follow_up_required) AS follow_up_interactions,
+  SAFE_DIVIDE(COUNTIF(i.follow_up_required), COUNT(*)) AS follow_up_rate
+FROM `i-matrix-512705-v3.Axis.fact_interaction` AS i
+LEFT JOIN `i-matrix-512705-v3.Axis.dim_stakeholder_role` AS sr
+  ON i.stakeholder_role_key = sr.stakeholder_role_key
+GROUP BY sr.role_name
+ORDER BY total_interactions DESC;
+
+-- Interactions by channel
+SELECT
+  c.channel_name,
+  COUNT(*) AS total_interactions,
+  AVG(i.duration_minutes) AS average_duration_minutes
+FROM `i-matrix-512705-v3.Axis.fact_interaction` AS i
+LEFT JOIN `i-matrix-512705-v3.Axis.dim_channel` AS c
+  ON i.channel_key = c.channel_key
+GROUP BY c.channel_name
+ORDER BY total_interactions DESC;
+
+-- Interaction outcomes
+SELECT
+  outcome,
+  COUNT(*) AS interaction_count,
+  SAFE_DIVIDE(COUNT(*), SUM(COUNT(*)) OVER ()) AS outcome_share
+FROM `i-matrix-512705-v3.Axis.fact_interaction`
+GROUP BY outcome
+ORDER BY interaction_count DESC;
+
+-- Overall stakeholder interaction KPIs
+SELECT
+  COUNT(*) AS total_interactions,
+  COUNTIF(follow_up_required) AS follow_up_interactions,
+  SAFE_DIVIDE(COUNTIF(follow_up_required), COUNT(*)) AS follow_up_rate,
+  AVG(duration_minutes) AS average_interaction_minutes,
+  SAFE_DIVIDE(SUM(duration_minutes), 60) AS total_interaction_hours
+FROM `i-matrix-512705-v3.Axis.fact_interaction`;</code></pre></div>
+    </details>
+    <details class="resource-group"><summary>05_department_performance.sql<span>Department performance</span></summary>
+      <div class="resource-body"><p>A combined department-level view of requirement and BRD performance.</p><span class="code-label">BigQuery SQL</span><pre class="code-block"><code>-- Business question: How do requirement and BRD metrics compare
+-- across departments?
+
+WITH requirement_metrics AS (
+  SELECT
+    department_key,
+    COUNT(*) AS requirements_logged,
+    AVG(cycle_time_days) AS average_cycle_time_days,
+    SAFE_DIVIDE(COUNTIF(rework_flag), COUNT(*)) AS rework_rate
+  FROM `i-matrix-512705-v3.Axis.fact_requirement`
+  GROUP BY department_key
+),
+brd_metrics AS (
+  SELECT
+    department_key,
+    COUNTIF(
+      document_status IN (&#x27;Approved&#x27;, &#x27;Returned for Changes&#x27;)
+      AND review_cycle_days IS NOT NULL
+    ) AS completed_brd_reviews,
+    SAFE_DIVIDE(
+      SUM(IF(
+        document_status IN (&#x27;Approved&#x27;, &#x27;Returned for Changes&#x27;),
+        review_cycle_days,
+        NULL
+      )),
+      COUNTIF(
+        document_status IN (&#x27;Approved&#x27;, &#x27;Returned for Changes&#x27;)
+        AND review_cycle_days IS NOT NULL
+      )
+    ) AS average_brd_review_days
+  FROM `i-matrix-512705-v3.Axis.fact_brd`
+  GROUP BY department_key
+)
+SELECT
+  d.department_name,
+  r.requirements_logged,
+  r.average_cycle_time_days,
+  r.rework_rate,
+  b.completed_brd_reviews,
+  b.average_brd_review_days
+FROM `i-matrix-512705-v3.Axis.dim_department` AS d
+LEFT JOIN requirement_metrics AS r
+  USING (department_key)
+LEFT JOIN brd_metrics AS b
+  USING (department_key)
+ORDER BY r.requirements_logged DESC;</code></pre></div>
+    </details>
+    <details class="resource-group"><summary>06_monthly_trends.sql<span>Monthly trends</span></summary>
+      <div class="resource-body"><p>Monthly requirement and stakeholder interaction trends, including the partial-month indicator.</p><span class="code-label">BigQuery SQL</span><pre class="code-block"><code>-- Business question: How do requirements and stakeholder interactions
+-- change over time? The date dimension includes a partial-month flag.
+
+-- Monthly requirements
+SELECT
+  d.year_month,
+  d.is_current_partial_month,
+  COUNT(*) AS requirements_logged,
+  AVG(r.cycle_time_days) AS average_cycle_time_days
+FROM `i-matrix-512705-v3.Axis.fact_requirement` AS r
+LEFT JOIN `i-matrix-512705-v3.Axis.dim_date` AS d
+  ON r.created_date_key = d.date_key
+GROUP BY d.year_month, d.is_current_partial_month
+ORDER BY d.year_month;
+
+-- Monthly stakeholder interactions
+SELECT
+  d.year_month,
+  d.is_current_partial_month,
+  COUNT(*) AS total_interactions,
+  AVG(i.duration_minutes) AS average_duration_minutes,
+  SAFE_DIVIDE(COUNTIF(i.follow_up_required), COUNT(*)) AS follow_up_rate
+FROM `i-matrix-512705-v3.Axis.fact_interaction` AS i
+LEFT JOIN `i-matrix-512705-v3.Axis.dim_date` AS d
+  ON i.date_key = d.date_key
+GROUP BY d.year_month, d.is_current_partial_month
+ORDER BY d.year_month;</code></pre></div>
+    </details>
+    <details class="resource-group"><summary>07_employee_and_stakeholder_analysis.sql<span>Employee and stakeholder analysis</span></summary>
+      <div class="resource-body"><p>Interaction volume and duration across employee levels and stakeholder roles.</p><span class="code-label">BigQuery SQL</span><pre class="code-block"><code>-- Business question: What does interaction activity look like
+-- across employee levels and stakeholder roles?
+
+SELECT
+  e.synthetic_employee_id,
+  l.level_name,
+  sr.role_name,
+  COUNT(*) AS interaction_count,
+  AVG(i.duration_minutes) AS average_interaction_minutes,
+  COUNTIF(i.follow_up_required) AS follow_up_count
+FROM `i-matrix-512705-v3.Axis.fact_interaction` AS i
+LEFT JOIN `i-matrix-512705-v3.Axis.dim_employee` AS e
+  ON i.employee_key = e.employee_key
+LEFT JOIN `i-matrix-512705-v3.Axis.dim_level` AS l
+  ON e.level_key = l.level_key
+LEFT JOIN `i-matrix-512705-v3.Axis.dim_stakeholder_role` AS sr
+  ON i.stakeholder_role_key = sr.stakeholder_role_key
+GROUP BY
+  e.synthetic_employee_id,
+  l.level_name,
+  sr.role_name
+ORDER BY interaction_count DESC;</code></pre></div>
+    </details>
+    <details class="resource-group"><summary>08_kpi_reconciliation.sql<span>KPI reconciliation</span></summary>
+      <div class="resource-body"><p>SQL calculations for selected requirement, BRD and stakeholder KPIs.</p><span class="code-label">BigQuery SQL</span><pre class="code-block"><code>-- Purpose: Reconcile SQL calculations with selected Power BI DAX measures.
+-- Compare results under the same report filters before treating them as equivalent.
+
+-- Requirement KPIs
+SELECT
+  COUNT(*) AS requirements_logged,
+  COUNTIF(s.status_name IN (
+    &#x27;New&#x27;, &#x27;In Discovery&#x27;, &#x27;In Analysis&#x27;, &#x27;In Review&#x27;, &#x27;On Hold&#x27;
+  )) AS active_requirements,
+  COUNTIF(r.rework_flag) AS rework_count,
+  SAFE_DIVIDE(COUNTIF(r.rework_flag), COUNT(*)) AS rework_rate,
+  AVG(r.cycle_time_days) AS average_cycle_time_days,
+  COUNTIF(s.status_name = &#x27;Delivered&#x27;) AS delivered_requirements,
+  SAFE_DIVIDE(
+    COUNTIF(s.status_name = &#x27;Delivered&#x27;),
+    COUNT(*)
+  ) AS delivered_rate
+FROM `i-matrix-512705-v3.Axis.fact_requirement` AS r
+LEFT JOIN `i-matrix-512705-v3.Axis.dim_status` AS s
+  ON r.status_key = s.status_key;
+
+-- BRD review KPI: mirrors the Average BRD Review Days DAX status filter.
+SELECT
+  SAFE_DIVIDE(SUM(review_cycle_days), COUNT(review_cycle_days))
+    AS average_brd_review_days
+FROM `i-matrix-512705-v3.Axis.fact_brd`
+WHERE document_status IN (&#x27;Approved&#x27;, &#x27;Returned for Changes&#x27;);
+
+-- Stakeholder KPIs
+SELECT
+  COUNT(*) AS stakeholder_interactions,
+  COUNTIF(follow_up_required) AS follow_up_interactions,
+  SAFE_DIVIDE(COUNTIF(follow_up_required), COUNT(*)) AS follow_up_rate,
+  AVG(duration_minutes) AS average_interaction_minutes
+FROM `i-matrix-512705-v3.Axis.fact_interaction`;</code></pre></div>
+    </details>
+  </div>
+</section>
+
+  <!-- DAX -->
+<section class="panel" id="dax">
+  <p class="section-kicker">Power BI · DAX</p>
+  <h2>KPI definitions &amp; calculation logic</h2>
+  <p class="intro">The dashboard contains 19 DAX measures, grouped below by the business area they support. Expand a group to review each measure's purpose and expression.</p>
+  <details class="resource-group"><summary>Requirements KPIs<span>Eight measures covering requirement volume, active workload, rework and delivery.</span></summary><div class="resource-body">
+    <article class="measure-card"><h4>Requirements Logged</h4><p>Counts rows in fact_requirement. Represents the number of requirement records in the current filter context.</p><span class="code-label">DAX</span><pre class="code-block"><code>COUNTROWS ( &#x27;fact_requirement&#x27; )</code></pre></article>
+    <article class="measure-card"><h4>Active Requirements</h4><p>Counts requirements whose related dim_status[status_name] is New, In Discovery, In Analysis, In Review, or On Hold.</p><span class="code-label">DAX</span><pre class="code-block"><code>CALCULATE (
+    [Requirements Logged],
+    &#x27;dim_status&#x27;[status_name]
+        IN {
+            &quot;New&quot;,
+            &quot;In Discovery&quot;,
+            &quot;In Analysis&quot;,
+            &quot;In Review&quot;,
+            &quot;On Hold&quot;
+        }
+)</code></pre></article>
+    <article class="measure-card"><h4>Rework Count</h4><p>Counts requirements where fact_requirement[rework_flag] is TRUE().</p><span class="code-label">DAX</span><pre class="code-block"><code>CALCULATE (
+    [Requirements Logged],
+    &#x27;fact_requirement&#x27;[rework_flag] = TRUE()
+)</code></pre></article>
+    <article class="measure-card"><h4>Rework Rate</h4><p>Divides Rework Count by Requirements Logged; returns 0 when the denominator is zero.</p><span class="code-label">DAX</span><pre class="code-block"><code>DIVIDE (
+    [Rework Count],
+    [Requirements Logged],
+    0
+)</code></pre></article>
+    <article class="measure-card"><h4>Average Cycle Time (Days)</h4><p>Averages fact_requirement[cycle_time_days] in the current filter context.</p><span class="code-label">DAX</span><pre class="code-block"><code>AVERAGE (
+    &#x27;fact_requirement&#x27;[cycle_time_days]
+)</code></pre></article>
+    <article class="measure-card"><h4>Average Days to Close</h4><p>Averages fact_requirement[days_to_close] in the current filter context.</p><span class="code-label">DAX</span><pre class="code-block"><code>AVERAGE (
+    &#x27;fact_requirement&#x27;[days_to_close]
+)</code></pre></article>
+    <article class="measure-card"><h4>Delivered Requirements</h4><p>Counts requirements whose related dim_status[status_name] is Delivered.</p><span class="code-label">DAX</span><pre class="code-block"><code>CALCULATE (
+    [Requirements Logged],
+    &#x27;dim_status&#x27;[status_name] = &quot;Delivered&quot;
+)</code></pre></article>
+    <article class="measure-card"><h4>Delivered Rate</h4><p>Divides Delivered Requirements by Requirements Logged; returns 0 when the denominator is zero.</p><span class="code-label">DAX</span><pre class="code-block"><code>DIVIDE (
+    [Delivered Requirements],
+    [Requirements Logged],
+    0
+)</code></pre></article>
+  </div></details>
+  <details class="resource-group"><summary>Stakeholder KPIs<span>Five measures covering interaction volume, duration and follow-up activity.</span></summary><div class="resource-body">
+    <article class="measure-card"><h4>Stakeholder Interactions</h4><p>Counts rows in fact_interaction in the current filter context.</p><span class="code-label">DAX</span><pre class="code-block"><code>COUNTROWS (
+    &#x27;fact_interaction&#x27;
+)</code></pre></article>
+    <article class="measure-card"><h4>Interaction Hours</h4><p>Sums fact_interaction[duration_minutes] and divides by 60; returns 0 if the denominator is zero.</p><span class="code-label">DAX</span><pre class="code-block"><code>DIVIDE (
+    SUM ( &#x27;fact_interaction&#x27;[duration_minutes] ),
+    60,
+    0
+)</code></pre></article>
+    <article class="measure-card"><h4>Average Interaction Minutes</h4><p>Averages fact_interaction[duration_minutes] in the current filter context.</p><span class="code-label">DAX</span><pre class="code-block"><code>AVERAGE (
+    &#x27;fact_interaction&#x27;[duration_minutes]
+)</code></pre></article>
+    <article class="measure-card"><h4>Follow-up Interactions</h4><p>Counts interaction rows where fact_interaction[follow_up_required] is TRUE().</p><span class="code-label">DAX</span><pre class="code-block"><code>CALCULATE (
+    [Stakeholder Interactions],
+    &#x27;fact_interaction&#x27;[follow_up_required] = TRUE()
+)</code></pre></article>
+    <article class="measure-card"><h4>Follow-up Rate</h4><p>Divides Follow-up Interactions by Stakeholder Interactions; returns 0 when the denominator is zero.</p><span class="code-label">DAX</span><pre class="code-block"><code>DIVIDE (
+    [Follow-up Interactions],
+    [Stakeholder Interactions],
+    0
+)</code></pre></article>
+  </div></details>
+  <details class="resource-group"><summary>BRD performance KPIs<span>Six measures covering BRD versions, approval, review duration and change requests.</span></summary><div class="resource-body">
+    <article class="measure-card"><h4>BRD Versions</h4><p>Counts rows in fact_brd in the current filter context.</p><span class="code-label">DAX</span><pre class="code-block"><code>COUNTROWS (
+    &#x27;fact_brd&#x27;
+)</code></pre></article>
+    <article class="measure-card"><h4>Approved BRD Versions</h4><p>Counts BRD rows where fact_brd[document_status] is Approved.</p><span class="code-label">DAX</span><pre class="code-block"><code>CALCULATE (
+    [BRD Versions],
+    &#x27;fact_brd&#x27;[document_status] = &quot;Approved&quot;
+)</code></pre></article>
+    <article class="measure-card"><h4>Approved BRD Version Share</h4><p>Divides Approved BRD Versions by BRD Versions; returns 0 when the denominator is zero.</p><span class="code-label">DAX</span><pre class="code-block"><code>DIVIDE (
+    [Approved BRD Versions],
+    [BRD Versions],
+    0
+)</code></pre></article>
+    <article class="measure-card"><h4>Returned BRD Versions</h4><p>Counts BRD rows where fact_brd[document_status] is Returned for Changes.</p><span class="code-label">DAX</span><pre class="code-block"><code>CALCULATE (
+    [BRD Versions],
+    &#x27;fact_brd&#x27;[document_status] = &quot;Returned for Changes&quot;
+)</code></pre></article>
+    <article class="measure-card"><h4>Average BRD Review Days</h4><p>Filters fact_brd to Approved and Returned for Changes, then divides the sum of review_cycle_days by the count of nonblank review_cycle_days. This excludes other statuses and blank review durations.</p><span class="code-label">DAX</span><pre class="code-block"><code>CALCULATE(
+    DIVIDE(
+        SUM(&#x27;fact_brd&#x27;[review_cycle_days]),
+        COUNT(&#x27;fact_brd&#x27;[review_cycle_days])
+    ),
+    &#x27;fact_brd&#x27;[document_status] IN {
+        &quot;Approved&quot;,
+        &quot;Returned for Changes&quot;
+    }
+)</code></pre></article>
+    <article class="measure-card"><h4>BRD Change Requests</h4><p>Sums fact_brd[change_request_count] in the current filter context.</p><span class="code-label">DAX</span><pre class="code-block"><code>SUM (
+    &#x27;fact_brd&#x27;[change_request_count]
+)</code></pre></article>
+  </div></details>
+</section>
+
+  <!-- FINDINGS -->
+
+  <!-- FINDINGS -->
+  <section class="panel" id="findings">
+    <p class="section-kicker">Exploratory data analysis</p>
+    <h2>Key findings &amp; business insights</h2>
+
+    <p class="intro">
+      The analysis identifies patterns across requirements,
+      stakeholder engagement and BRD reviews. All values below
+      describe the synthetic portfolio dataset.
+    </p>
+
+    <div class="grid">
+      <article class="info-card">
+        <span class="icon">01</span>
+        <h3>Requirements lifecycle</h3>
+        <p>
+          Delivered is the largest individual lifecycle category
+          (6,595), followed by Approved (5,418) and In Analysis
+          (5,361). Another 1,452 requirements are On Hold.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <span class="icon">02</span>
+        <h3>Priority distribution</h3>
+        <p>
+          Medium-priority requirements account for 48.79% of the
+          total. High and Critical priorities together represent
+          approximately 31.1%.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <span class="icon">03</span>
+        <h3>Rework patterns</h3>
+        <p>
+          Rework rates range from 11.0% for Data Quality to 12.4%
+          for System Change. The 1.4 percentage-point spread suggests
+          rework is present across multiple categories.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <span class="icon">04</span>
+        <h3>Departmental cycle time</h3>
+        <p>
+          Average cycle time is approximately 8.5 days.
+          Departmental averages range from 8.27 days in Claims
+          Operations to 8.82 days in Policy Servicing.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <span class="icon">05</span>
+        <h3>Stakeholder participation</h3>
+        <p>
+          Interaction volumes are relatively evenly distributed
+          across the seven displayed stakeholder roles, ranging
+          from 15.85K to 16.33K interactions.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <span class="icon">06</span>
+        <h3>Engagement channels</h3>
+        <p>
+          One-to-One Interviews (22K), Microsoft Teams (20K)
+          and Stakeholder Workshops (19K) are the three largest
+          interaction channels.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <span class="icon">07</span>
+        <h3>Interaction outcomes</h3>
+        <p>
+          Requirements Captured represents 48.17% of interactions,
+          Clarification Needed 24.95%, Follow-up Agreed 19.91%
+          and No Action 6.98%.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <span class="icon">08</span>
+        <h3>BRD review performance</h3>
+        <p>
+          Average BRD review turnaround is approximately 5.5 days.
+          Departmental averages range from 5.21 days in Claims
+          Operations to 5.88 days in Data Science &amp; Analytics.
+        </p>
+      </article>
+    </div>
+
+    <p class="embed-note">
+      November 2026 is a partial reporting period and should not be
+      compared directly with complete months without accounting
+      for the difference in reporting duration.
+    </p>
+
+    <p>
+      <a href="#technical-docs">
+          Key Findings
+      </a>
+    </p>
+  </section>
+
+  <!-- RECOMMENDATIONS -->
+  <section class="panel" id="recommendations">
+    <p class="section-kicker">Business recommendations</p>
+    <h2>Translating analysis into potential actions</h2>
+
+    <div class="grid">
+      <article class="recommendation">
+        <h3>01 · Improve requirement quality</h3>
+        <p>
+          Introduce consistent intake templates, clearer acceptance
+          criteria and stakeholder validation to reduce ambiguity.
+          Investigate the drivers of rework across requirement types.
+        </p>
+      </article>
+
+      <article class="recommendation">
+        <h3>02 · Monitor lifecycle bottlenecks</h3>
+        <p>
+          Review On Hold requirements regularly and investigate
+          workflow differences in departments with higher average
+          cycle times.
+        </p>
+      </article>
+
+      <article class="recommendation">
+        <h3>03 · Structure stakeholder follow-ups</h3>
+        <p>
+          Record follow-up ownership, expected completion dates
+          and outcomes to improve continuity between discussions
+          and requirements documentation.
+        </p>
+      </article>
+
+      <article class="recommendation">
+        <h3>04 · Standardise BRD reviews</h3>
+        <p>
+          Introduce consistent review checklists and track reasons
+          for returned documents to identify recurring
+          documentation gaps.
+        </p>
+      </article>
+    </div>
+
+    <p class="embed-note">
+      These are potential process-improvement opportunities
+      informed by descriptive patterns. The analysis does not
+      establish causal relationships or prove intervention outcomes.
+    </p>
+  </section>
+
+  <!-- TECHNICAL DOCUMENTATION -->
+<section class="panel" id="technical-docs">
+  <p class="section-kicker">Project resources</p>
+  <h2>Technical documentation</h2>
+  <p class="intro">Project notes are included directly below so visitors can read the methodology, data model and findings without leaving the portfolio.</p>
+  <div class="doc-grid">
+    <article class="doc-panel">
+      <h3>Methodology</h3>
+      <h4>Project approach</h4>
+      <ol>
+        <li>Use a synthetically generated dataset for portfolio demonstration.</li>
+        <li>Organise analytical entities into fact and dimension tables in the Power BI model.</li>
+        <li>Use Google BigQuery and SQL for querying and analytical preparation.</li>
+        <li>Use DAX measures and Power BI visuals to present operational KPIs.</li>
+        <li>Interpret patterns across requirements, BRD reviews and stakeholder interactions.</li>
+      </ol>
+      <h4>Scope</h4>
+      <p>The data is synthetic. The analysis is a portfolio demonstration and is not a real-company data quality audit or operational validation.</p>
+    </article>
+    <article class="doc-panel">
+      <h3>Data model</h3>
+      <h4>Fact tables</h4>
+      <ul>
+        <li><strong>fact_requirement</strong> — requirement activity, creation date, cycle time, days to close, department, priority, channel and linked interaction.</li>
+        <li><strong>fact_brd</strong> — BRD reference/version, change-request count, created date, department, document status and review-cycle days.</li>
+        <li><strong>fact_interaction</strong> — channel, date, department, duration, employee, follow-up indicator and outcome.</li>
+      </ul>
+      <h4>Dimension tables</h4>
+      <p>dim_date, dim_department, dim_state, dim_channel, dim_employee, dim_level, dim_stakeholder_role, dim_requirement_type and dim_status.</p>
+      <p class="resource-note">The fact tables have different grains: requirement, BRD version and stakeholder interaction. Aggregate each at its own grain to avoid double-counting. Consult the PBIX for exact relationships and filter directions.</p>
+    </article>
+    <article class="doc-panel">
+      <h3>Key findings · Requirements</h3>
+      <ul>
+        <li>30,000 requirements logged and approximately 18,000 active requirements.</li>
+        <li>Overall requirement rework rate: 11.8%.</li>
+        <li>Average requirement cycle time: 8.5 days.</li>
+        <li>Medium priority represents 48.79% of the displayed priority distribution.</li>
+        <li>Delivered is the largest lifecycle category at 6,595.</li>
+        <li>Departmental average cycle time ranges from 8.27 to 8.82 days.</li>
+      </ul>
+    </article>
+    <article class="doc-panel">
+      <h3>Key findings · Stakeholders &amp; BRD</h3>
+      <ul>
+        <li>112,000 stakeholder interactions.</li>
+        <li>Interaction follow-up rate: 19.9%.</li>
+        <li>Average interaction duration: 52.6 minutes.</li>
+        <li>48.17% of interactions result in requirements captured.</li>
+        <li>Average BRD review turnaround: 5.5 days.</li>
+        <li>Departmental BRD review turnaround ranges from 5.21 to 5.88 days.</li>
+      </ul>
+    </article>
+  </div>
+  <p class="resource-note" style="margin-top:18px">All figures describe the synthetic portfolio dataset. They are descriptive observations, not evidence about an actual organisation and do not establish causal relationships. November 2026 is a partial reporting period.</p>
+</section>
+
+  <!-- DATASET -->
+
+  <!-- DATASET -->
+  <section class="panel" id="dataset">
+    <p class="section-kicker">Dataset</p>
+    <h2>Source tables</h2>
+
+    <p class="intro">
+      The repository includes the synthetic CSV tables used to
+      demonstrate the data model and analytical workflow.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Table</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>fact_requirement.csv</td><td>Requirement activity and lifecycle records</td></tr>
+          <tr><td>fact_brd.csv</td><td>BRD versions and review information</td></tr>
+          <tr><td>fact_interaction.csv</td><td>Stakeholder interaction records</td></tr>
+          <tr><td>dim_date.csv</td><td>Calendar and reporting-period attributes</td></tr>
+          <tr><td>dim_department.csv</td><td>Department classifications</td></tr>
+          <tr><td>dim_employee.csv</td><td>Employee attributes</td></tr>
+          <tr><td>dim_state.csv</td><td>State and regional attributes</td></tr>
+          <tr><td>dim_channel.csv</td><td>Interaction channel classifications</td></tr>
+          <tr><td>dim_level.csv</td><td>Employee level classifications</td></tr>
+          <tr><td>dim_requirement_type.csv</td><td>Requirement type classifications</td></tr>
+          <tr><td>dim_stakeholder_role.csv</td><td>Stakeholder role classifications</td></tr>
+          <tr><td>dim_status.csv</td><td>Requirement lifecycle statuses</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="embed-note">
+      CSV files are available in the repository's data directory.
+      The dataset is synthetic and contains no real company records.
+    </p>
+  </section>
+
+  <!-- WORKFLOW -->
+  <section class="panel" id="workflow">
+    <p class="section-kicker">Implementation workflow</p>
+    <h2>From source data to business intelligence</h2>
+
+    <div class="workflow">
+      <article class="step">
+        <span class="step-number">1</span>
+        <h3>Data layer</h3>
+        <p>
+          Structured fact and dimension tables provide the
+          underlying analytical dataset.
+        </p>
+      </article>
+
+      <article class="step">
+        <span class="step-number">2</span>
+        <h3>SQL analysis</h3>
+        <p>
+          BigQuery executes analytical queries, joins and
+          aggregations across the source tables.
+        </p>
+      </article>
+
+      <article class="step">
+        <span class="step-number">3</span>
+        <h3>BI reporting</h3>
+        <p>
+          Power BI and DAX deliver KPI calculations,
+          interactive visuals and business insights.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- LIMITATIONS -->
+  <section class="panel" id="limitations">
+    <p class="section-kicker">Interpretation &amp; limitations</p>
+    <h2>Important context</h2>
+
+    <div class="disclaimer">
+      This project uses synthetically generated data for portfolio
+      demonstration. It does not represent the performance of an
+      actual organisation.
+    </div>
+
+    <p>
+      Findings are descriptive and do not establish causal
+      relationships. Departmental and category differences
+      should be investigated before drawing operational conclusions.
+    </p>
+
+    <p>
+      November 2026 is a partial reporting period. Comparisons
+      involving this month should account for the shorter
+      reporting duration.
+    </p>
+
+  </section>
+
+  <!-- SKILLS -->
+  <section class="panel">
+    <p class="section-kicker">Tools &amp; skills</p>
+    <h2>Technology stack</h2>
+
+    <div class="skills">
+      <span class="skill">SQL</span>
+      <span class="skill">Google BigQuery</span>
+      <span class="skill">Power BI</span>
+      <span class="skill">DAX</span>
+      <span class="skill">Dimensional Modelling</span>
+      <span class="skill">Data Analysis</span>
+      <span class="skill">KPI Development</span>
+      <span class="skill">Dashboard Design</span>
+      <span class="skill">Business Analysis</span>
+      <span class="skill">Data Visualisation</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Onkar Dasari · Business Intelligence Portfolio Project
+  </div>
+</footer>
+
+
+</body>
+</html>

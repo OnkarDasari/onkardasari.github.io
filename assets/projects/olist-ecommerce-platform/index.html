@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Olist E-Commerce Data Engineering & Analytics Platform — Python ETL, data quality, PostgreSQL dimensional warehouse and advanced SQL analytics by Onkar Dasari.">
+<meta name="theme-color" content="#0b1722">
+<title>Olist E-Commerce Data Platform | Onkar Dasari</title>
+<style>
+:root{--ink:#172a35;--muted:#60717d;--line:#dce7e8;--bg:#f3f7f6;--surface:#fff;--deep:#0b1722;--deep2:#12333a;--teal:#66d1c2;--teal2:#188b80;--gold:#e5b968;--radius:18px;--shadow:0 18px 45px rgba(13,40,44,.09)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 42px));margin:auto}
+nav{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:850;font-size:18px;letter-spacing:-.04em}.brand span{color:var(--teal2)}.navlinks{display:flex;gap:24px;color:#526773;font-size:12px;font-weight:750}.navlinks a:hover{color:var(--teal2)}.nav-github{background:var(--deep);color:#fff;padding:9px 13px;border-radius:7px}
+.hero{background:radial-gradient(circle at 85% 15%,#2b8a8060,transparent 28%),radial-gradient(circle at 12% 90%,#d1a85b25,transparent 30%),linear-gradient(130deg,#09151e,#102c34 65%,#17484b);color:white;padding:88px 0 70px;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;right:-110px;bottom:-260px;width:460px;height:460px;border:1px solid #a4e7df24;border-radius:50%;box-shadow:0 0 0 45px #a4e7df0b,0 0 0 95px #a4e7df08}.hero-inner{position:relative;z-index:1}.eyebrow,.kicker{font-size:10px;font-weight:900;letter-spacing:.17em;text-transform:uppercase;color:#7ce0d2}.eyebrow:before{content:"";display:inline-block;width:23px;height:2px;background:var(--gold);margin:0 10px 3px 0}h1{font-size:clamp(39px,6.6vw,68px);line-height:1.04;letter-spacing:-.055em;max-width:900px;margin:20px 0}.hero .highlight{color:#7ce0d2}.hero-copy{max-width:760px;color:#c3d6d7;font-size:16px}.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:27px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:8px;font-size:12px;font-weight:850;transition:.2s}.btn-primary{background:var(--teal);color:#092027}.btn-primary:hover{background:#91eadf;transform:translateY(-2px)}.btn-outline{border:1px solid #ffffff50;color:white}.btn-outline:hover{background:#ffffff12}.hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;color:#aec4c7;font-size:11px}.hero-meta span:before{content:"";display:inline-block;width:6px;height:6px;background:var(--gold);border-radius:50%;margin:0 8px 1px 0}
+section{padding:76px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:28px}.kicker{color:var(--teal2)}h2{font-size:clamp(28px,4vw,39px);line-height:1.15;letter-spacing:-.045em;margin-top:7px}.intro{max-width:560px;color:var(--muted);font-size:13px}.overview-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}.card p{font-size:13px;color:#596d77}.card p+p{margin-top:11px}.dark-card{background:var(--deep);color:white;border-color:#1b3b44}.dark-card h3{font-size:17px;margin-bottom:12px}.dark-card p{color:#b6cacc}.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}.stat{background:#f8fbfa;border:1px solid var(--line);border-radius:11px;padding:15px}.stat b{display:block;font-size:22px;letter-spacing:-.04em;color:#147d75}.stat small{font-size:10px;color:#6b7d85}
+.architecture{background:#e8f1ef}.architecture-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;align-items:stretch}.stage{background:white;border:1px solid #d5e5e1;border-radius:12px;padding:17px 13px;min-height:128px;position:relative}.stage:not(:last-child):after{content:"→";position:absolute;right:-12px;top:47%;z-index:2;color:#218b80;font-weight:900;font-size:17px}.stage .num{font-size:9px;color:#238d81;font-weight:900;letter-spacing:.12em}.stage h3{font-size:13px;line-height:1.25;margin:9px 0 5px}.stage p{font-size:10px;color:#6b7e85}.schema-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px}.schema-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}.schema-card h3{font-size:13px;margin-bottom:12px}.schema-list{display:flex;flex-wrap:wrap;gap:7px}.schema-list span{font-size:10px;font-weight:750;color:#315b5b;background:#eef7f5;border:1px solid #dcece8;padding:6px 9px;border-radius:6px}
+.quality-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.quality{background:white;border:1px solid var(--line);border-radius:14px;padding:20px}.quality .qnum{font-size:10px;font-weight:900;color:#218b80;letter-spacing:.1em}.quality h3{font-size:15px;margin:8px 0}.quality p{font-size:12px;color:#63757e}.quality strong{color:#183e43}.quality-wide{grid-column:span 2}.quality-highlight{background:#102a31;color:white;border-color:#102a31}.quality-highlight p{color:#bdd0d1}.quality-highlight strong{color:#83e0d4}
+.sql-section{background:#0d1b25;color:white}.sql-section .intro{color:#b4c6ca}.sql-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.sql-card{background:#142934;border:1px solid #29434a;border-radius:12px;padding:17px}.sql-card h3{font-size:13px;color:#e5f4f2;margin-bottom:6px}.sql-card p{font-size:11px;color:#b1c5c8}.sql-card code{display:inline-block;margin-top:10px;color:#7de0d3;font-size:10px;background:#0b2028;padding:5px 7px;border-radius:5px}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.result-card{background:white;border:1px solid var(--line);border-radius:15px;padding:22px}.result-card h3{font-size:15px;margin-bottom:14px}.result-table{width:100%;border-collapse:collapse;font-size:12px}.result-table th{text-align:left;color:#72828a;font-size:10px;text-transform:uppercase;letter-spacing:.08em;padding:8px 6px;border-bottom:1px solid var(--line)}.result-table td{padding:10px 6px;border-bottom:1px solid #edf1f1}.result-table tr:last-child td{border-bottom:0}.result-table td:last-child,.result-table th:last-child{text-align:right;font-weight:800}.note{font-size:10px;color:#7b8b91;margin-top:11px}
+.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tool-card{background:white;border:1px solid var(--line);border-radius:12px;padding:17px}.tool-card h3{font-size:12px;margin-bottom:10px}.tags{display:flex;gap:6px;flex-wrap:wrap}.tags span{font-size:10px;background:#eef4f3;border:1px solid #e1ece9;color:#3e6261;padding:5px 7px;border-radius:5px;font-weight:700}
+.next{background:#eaf1f0}.next-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.next-item{background:white;border:1px solid var(--line);border-radius:11px;padding:16px;font-size:12px;color:#566a72}.next-item b{display:block;color:#1b3037;margin-bottom:4px}
+.cta{background:var(--deep);color:white;text-align:center;padding:64px 0}.cta h2{color:white}.cta p{max-width:620px;margin:12px auto 22px;color:#b9c9cd;font-size:13px}.cta .actions{justify-content:center}footer{background:#07121a;color:#8da0a8;text-align:center;padding:18px;font-size:10px}
+@media(max-width:850px){.overview-grid,.results{grid-template-columns:1fr}.architecture-flow{grid-template-columns:repeat(2,1fr)}.stage:not(:last-child):after{display:none}.quality-grid{grid-template-columns:1fr 1fr}.quality-wide{grid-column:span 2}.stack{grid-template-columns:1fr 1fr}.section-head{display:block}.intro{margin-top:12px}}
+@media(max-width:560px){.wrap{width:calc(100% - 30px)}.nav{padding:12px 0;flex-wrap:wrap}.navlinks{width:100%;justify-content:space-between;gap:8px;font-size:10px}.hero{padding:68px 0 58px}section{padding:58px 0}.architecture-flow,.schema-grid,.quality-grid,.sql-grid,.next-grid{grid-template-columns:1fr}.quality-wide{grid-column:auto}.stack{grid-template-columns:1fr 1fr}.stat-grid{grid-template-columns:repeat(2,1fr)}.stage{min-height:0}.hero-meta{gap:10px}}
+
+.warehouse-diagram{display:grid;grid-template-columns:1fr 1.35fr;gap:18px;background:#e8efed;padding:20px;border-radius:14px}.warehouse-column{display:grid;gap:10px;align-content:start}.warehouse-column h3{font-size:13px;color:#49635e;margin-bottom:2px}.model-box{padding:14px 15px;border-radius:10px;border:1px solid #c8d8d3;background:#fff;color:#183d3c;min-height:62px}.model-box b{display:block;font-size:13px;margin-bottom:5px}.model-box small{font-size:11px;line-height:1.55;color:#5e7470}.model-box.fact{border-left:4px solid #d88a48}.model-box.dim{border-left:4px solid #25a99a}.code-showcase{display:grid;gap:17px}.code-card{background:#fff;border:1px solid #dce6e2;border-radius:14px;padding:20px;box-shadow:0 8px 24px rgba(20,50,45,.05)}.code-head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#183d3c}.code-head a{font-size:12px;color:#167e72;text-decoration:none;white-space:nowrap}.code-card p{color:#5d706c;font-size:13px;line-height:1.65;margin:10px 0}.code-card pre{overflow:auto;background:#122b2b;color:#e4f0ed;padding:17px;border-radius:10px;font-size:11px;line-height:1.6}.code-card pre code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.code-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.code-tags span{font-size:10px;background:#e8f2ef;color:#24655d;padding:5px 9px;border-radius:20px}.note{font-size:11px;color:#6b7d85;margin-top:12px;line-height:1.6}@media(max-width:700px){.warehouse-diagram{grid-template-columns:1fr}.code-card{padding:14px}.code-head{align-items:flex-start;flex-direction:column}.navlinks{gap:10px;flex-wrap:wrap;justify-content:flex-end}.navlinks a{font-size:10px}}
+</style>
+
+<style>
+.warehouse-model{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;background:#e8efed;padding:18px;border-radius:14px}
+.model-core,.model-side{display:grid;gap:12px;align-content:center}
+.model-side{grid-template-columns:repeat(2,minmax(0,1fr))}
+.model-box{padding:15px;border-radius:10px;border:1px solid #c8d8d3;background:#fff;color:#183d3c;min-height:74px}
+.model-box b{display:block;font-size:14px;margin-bottom:6px}
+.model-box small{font-size:11px;line-height:1.55;color:#5e7470}
+.model-box.fact{border-left:4px solid #d88a48}
+.model-box.dim{border-left:4px solid #25a99a}
+.model-links{display:flex;justify-content:space-around;gap:8px;color:#59716c;font-size:11px}
+.code-showcase{display:grid;gap:18px}
+.code-card{background:#fff;border:1px solid #dce6e2;border-radius:14px;padding:20px;box-shadow:0 8px 24px rgba(20,50,45,.05)}
+.code-head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#183d3c}
+.code-head a{font-size:12px;color:#167e72;text-decoration:none;white-space:nowrap}
+.code-card p{color:#5d706c;font-size:14px;line-height:1.65}
+.code-card pre{overflow:auto;background:#122b2b;color:#e4f0ed;padding:18px;border-radius:10px;font-size:12px;line-height:1.6}
+.code-card pre code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.code-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.code-tags span{font-size:11px;background:#e8f2ef;color:#24655d;padding:5px 9px;border-radius:20px}
+@media(max-width:700px){.warehouse-model{grid-template-columns:1fr}.model-side{grid-template-columns:repeat(2,minmax(0,1fr))}.code-card{padding:14px}.code-head{align-items:flex-start;flex-direction:column}}
+</style>
+
+</head>
+<body>
+<nav><div class="wrap nav"><a class="brand" href="#">OLIST<span>.</span></a><div class="navlinks"><a href="#overview">Overview</a><a href="#architecture">Architecture</a><a href="#quality">Data quality</a><a href="#data-model">Data model</a><a href="#analytics">SQL analytics</a><a href="#etl-showcase">Python ETL</a><a href="#insights">Insights</a><a class="nav-github" href="https://github.com/OnkarDasari/olist-ecommerce-platform" target="_blank" rel="noopener">GitHub ↗</a></div></div></nav>
+
+<header class="hero"><div class="wrap hero-inner"><div class="eyebrow">End-to-end data engineering & analytics</div><h1>From raw e-commerce data to a <span class="highlight">structured analytical platform.</span></h1><p class="hero-copy">An end-to-end project built on the Olist Brazilian E-Commerce Public Dataset. The workflow profiles raw data, applies Python-based ETL and data-quality rules, loads PostgreSQL staging tables, builds a dimensional warehouse, and exposes reusable SQL analytics for business questions.</p><div class="actions"><a class="btn btn-primary" href="#architecture">Explore the pipeline ↓</a><a class="btn btn-outline" href="https://github.com/OnkarDasari/olist-ecommerce-platform" target="_blank" rel="noopener">View source code ↗</a></div><div class="hero-meta"><span>Python & Pandas ETL</span><span>PostgreSQL warehouse</span><span>Advanced SQL</span></div></div></header>
+
+<main>
+<section id="overview"><div class="wrap"><div class="section-head"><div><div class="kicker">01 / Project overview</div><h2>Engineering a reliable<br>foundation for analysis.</h2></div><p class="intro">The project focuses on the data platform underneath the analysis: profiling source tables, preserving valid records, handling anomalies explicitly, enforcing warehouse relationships, and creating reusable analytical views.</p></div><div class="overview-grid"><div class="card"><p>The Olist dataset captures a Brazilian e-commerce marketplace across orders, customers, order items, payments, reviews, products, sellers, and geolocation. This project turns those separate CSV sources into a structured PostgreSQL warehouse and SQL analytics layer.</p><p>Rather than treating every missing value or repeated observation as an error, the pipeline investigates the context and applies explicit decisions — retaining legitimate NULLs, aggregating geolocation observations, and flagging invalid carrier timestamps without discarding the underlying orders.</p><div class="stat-grid"><div class="stat"><b>99,441</b><small>Order records</small></div><div class="stat"><b>112,650</b><small>Order-item records</small></div><div class="stat"><b>1.0M+</b><small>Geolocation rows</small></div><div class="stat"><b>19,015</b><small>ZIP prefixes after aggregation</small></div></div></div><aside class="card dark-card"><h3>Project objectives</h3><p>• Build a reproducible Python ETL workflow<br>• Investigate missingness, duplicates and anomalies<br>• Load transformed data into PostgreSQL<br>• Model facts and dimensions with key constraints<br>• Validate referential integrity<br>• Create reusable SQL views for sales, customer and delivery analysis</p></aside></div></div></section>
+
+<section id="architecture" class="architecture"><div class="wrap"><div class="section-head"><div><div class="kicker">02 / Data architecture</div><h2>A layered data workflow</h2></div><p class="intro">The implemented architecture moves from source CSV files through transformation and database layers into an analytical schema. The Power BI dashboard is intentionally not presented on this page.</p></div><div class="architecture-flow">
+<div class="stage"><div class="num">LAYER 01</div><h3>Raw CSV sources</h3><p>Olist marketplace tables and category translations</p></div>
+<div class="stage"><div class="num">LAYER 02</div><h3>Python ETL</h3><p>Pandas extraction, cleaning, enrichment and derived metrics</p></div>
+<div class="stage"><div class="num">LAYER 03</div><h3>PostgreSQL staging</h3><p>Processed source tables loaded into staging schema</p></div>
+<div class="stage"><div class="num">LAYER 04</div><h3>Dimensional warehouse</h3><p>Fact and dimension tables with keys and integrity checks</p></div>
+<div class="stage"><div class="num">LAYER 05</div><h3>SQL analytics</h3><p>Reusable views for sales, customers and delivery</p></div>
+</div><div class="schema-grid"><div class="schema-card"><h3>Dimension tables</h3><div class="schema-list"><span>dim_customer</span><span>dim_product</span><span>dim_seller</span><span>dim_geolocation</span></div></div><div class="schema-card"><h3>Fact tables</h3><div class="schema-list"><span>fact_orders</span><span>fact_order_items</span><span>fact_payments</span><span>fact_reviews</span></div></div></div></div></section>
+
+<section id="quality"><div class="wrap"><div class="section-head"><div><div class="kicker">03 / Data quality engineering</div><h2>Investigate first.<br>Transform with intent.</h2></div><p class="intro">Profiling findings informed the transformation rules. The emphasis is on preserving valid business records while making anomalies explicit and traceable.</p></div><div class="quality-grid">
+<article class="quality quality-highlight"><div class="qnum">01 / GEOLOCATION</div><h3>Aggregate, don't blindly deduplicate</h3><p>The raw table contains <strong>1,000,163 rows</strong> and <strong>261,831 exact duplicate rows</strong>. Multiple observations can belong to one ZIP prefix, so the ETL aggregates using median latitude/longitude and mode city/state, producing approximately <strong>19,015 ZIP prefixes</strong>.</p></article>
+<article class="quality"><div class="qnum">02 / TIMESTAMP ANOMALIES</div><h3>Retain records, flag invalid metrics</h3><p><strong>23</strong> records have negative carrier-handling days. The calculated metric is set to NULL and an <strong>invalid_carrier_timestamp</strong> flag preserves visibility of the anomaly.</p></article>
+<article class="quality"><div class="qnum">03 / MISSING VALUES</div><h3>Keep meaningful NULLs</h3><p>Missing review comments, delivery dates and product attributes are retained as NULL when the absence is valid or cannot be reliably reconstructed.</p></article>
+<article class="quality"><div class="qnum">04 / APPROVAL TIMESTAMPS</div><h3>Investigate concentrated anomalies</h3><p><strong>160</strong> orders have missing approval timestamps: 141 canceled, 5 created and 14 delivered. The delivered cases cluster around specific dates and remain NULL rather than receiving invented timestamps.</p></article>
+<article class="quality"><div class="qnum">05 / RELATIONSHIPS</div><h3>Validate warehouse references</h3><p>Source relationships were checked before loading. The documented checks found <strong>zero invalid references</strong> for orders-to-customers, order-items-to-products and order-items-to-sellers.</p></article>
+<article class="quality"><div class="qnum">06 / OPTIONAL RECORDS</div><h3>Preserve valid business events</h3><p><strong>768</strong> orders have no review, and one delivered order has no payment record. These are retained because reviews and payment records are not assumed to be mandatory for every source record.</p></article>
+</div></div></section>
+
+<section id="analytics" class="sql-section"><div class="wrap"><div class="section-head"><div><div class="kicker">04 / SQL analytics layer</div><h2>Reusable views for business questions</h2></div><p class="intro">The analytics schema is organised around reusable datasets rather than one-off queries, with joins, aggregations, conditional logic, CTEs and window functions.</p></div><div class="sql-grid">
+<article class="sql-card"><h3>01 · Sales performance</h3><p>Combines orders, customers, order items and products to expose item value, freight, customer location, product category, seller and delivery attributes.</p><code>JOIN · GROUP BY · SUM()</code></article>
+<article class="sql-card"><h3>02 · Customer performance</h3><p>Builds customer-level metrics such as order and item counts, total spend, average item value, delivery time, delay and late orders.</p><code>GROUP BY · AVG() · COUNT()</code></article>
+<article class="sql-card"><h3>03 · Delivery performance</h3><p>Aggregates monthly order outcomes, on-time and late deliveries, undelivered orders, late-delivery rate and average delivery metrics.</p><code>DATE_TRUNC() · FILTER</code></article>
+<article class="sql-card"><h3>04 · Delivery classification</h3><p>Classifies individual orders as On Time, Late or Not Delivered using delivery dates and estimated delivery dates.</p><code>CASE · NULL handling</code></article>
+<article class="sql-card"><h3>05 · Delivery category metrics</h3><p>Calculates order counts, share of total orders and average delivery measures by delivery category.</p><code>Window aggregate · percentage of total</code></article>
+<article class="sql-card"><h3>06 · Top sellers by state</h3><p>Ranks sellers within each state by sales, allowing state-level seller comparisons.</p><code>CTE · RANK() OVER(PARTITION BY)</code></article>
+<article class="sql-card"><h3>07 · Monthly sales growth</h3><p>Compares monthly sales against the previous month and calculates month-over-month growth.</p><code>DATE_TRUNC() · LAG()</code></article>
+<article class="sql-card"><h3>Warehouse validation</h3><p>Database build scripts create dimensions and facts, load data, and validate keys and referential integrity before analytics.</p><code>PRIMARY KEY · FOREIGN KEY</code></article>
+</div></div></section>
+
+
+<section id="data-model" class="architecture" style="background:#f4f7f6">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="kicker">05 / Data model</div><h2>From source relationships<br>to a dimensional warehouse.</h2></div>
+      <p class="intro">The repository includes a source-dataset relationship diagram. The warehouse model below is reconstructed from the actual PostgreSQL table definitions in <code>sql/warehouse/01_create_dimensions.sql</code> and <code>03_create_facts.sql</code>.</p>
+    </div>
+    <div class="card" style="padding:18px;margin-bottom:22px">
+      <h3 style="margin:0 0 12px;color:#183d3c">Source dataset relationships</h3>
+      <img src="https://raw.githubusercontent.com/OnkarDasari/olist-ecommerce-platform/main/data_schema.png" alt="Olist source dataset relationship diagram from the GitHub repository" style="display:block;width:100%;height:auto;border-radius:10px;background:#eef2f4">
+      <p class="note">Original <code>data_schema.png</code> from the GitHub repository. It depicts relationships among the raw Olist source tables.</p>
+    </div>
+    <div class="warehouse-diagram">
+      <div class="warehouse-column">
+        <h3>Dimensions</h3>
+        <div class="model-box dim"><b>dim_customer</b><small>PK · customer_id</small></div>
+        <div class="model-box dim"><b>dim_product</b><small>PK · product_id</small></div>
+        <div class="model-box dim"><b>dim_seller</b><small>PK · seller_id</small></div>
+        <div class="model-box dim"><b>dim_geolocation</b><small>PK · zip_code_prefix</small></div>
+      </div>
+      <div class="warehouse-column">
+        <h3>Fact tables</h3>
+        <div class="model-box fact"><b>fact_orders</b><small>PK · order_id<br>FK · customer_id → dim_customer</small></div>
+        <div class="model-box fact"><b>fact_order_items</b><small>PK · order_id + order_item_id<br>FK · order_id → fact_orders<br>FK · product_id → dim_product<br>FK · seller_id → dim_seller</small></div>
+        <div class="model-box fact"><b>fact_payments</b><small>PK · order_id + payment_sequential<br>FK · order_id → fact_orders</small></div>
+        <div class="model-box fact"><b>fact_reviews</b><small>PK · review_id + order_id<br>FK · order_id → fact_orders</small></div>
+      </div>
+    </div>
+    <p class="note">The diagram follows the declared primary and foreign keys in the warehouse DDL. <code>dim_geolocation</code> has its own ZIP-prefix primary key; the inspected fact-table DDL does not declare a foreign key to it. Product-category translation is merged into <code>dim_product</code>, not modeled as a separate dimension.</p>
+  </div>
+</section>
+
+<section id="query-showcase">
+  <div class="wrap">
+    <div class="section-head"><div><div class="kicker">06 / SQL in practice</div><h2>Real queries from the repository.</h2></div><p class="intro">These are excerpts from the committed SQL files, with direct links to the complete implementations.</p></div>
+    <div class="code-showcase">
+      <article class="code-card"><div class="code-head"><b>01 · Month-over-month sales growth</b><a href="https://github.com/OnkarDasari/olist-ecommerce-platform/blob/main/sql/analytics/07_monthly_sales_growth.sql" target="_blank" rel="noopener">View source ↗</a></div>
+        <p>Aggregates item value by purchase month, uses <code>LAG()</code> for the previous month's sales, and calculates percentage growth with <code>NULLIF()</code> to guard against division by zero.</p>
+        <pre><code>WITH monthly_sales AS (
+    SELECT
+        DATE_TRUNC('month', o.order_purchase_timestamp) AS order_month,
+        SUM(oi.total_item_value) AS total_sales
+    FROM warehouse.fact_orders o
+    JOIN warehouse.fact_order_items oi
+        ON o.order_id = oi.order_id
+    GROUP BY DATE_TRUNC('month', o.order_purchase_timestamp)
+),
+sales_with_previous_month AS (
+    SELECT
+        order_month,
+        total_sales,
+        LAG(total_sales) OVER (
+            ORDER BY order_month
+        ) AS previous_month_sales
+    FROM monthly_sales
+)
+SELECT
+    order_month,
+    ROUND(total_sales, 2) AS total_sales,
+    ROUND(previous_month_sales, 2) AS previous_month_sales,
+    ROUND(100.0 * (total_sales - previous_month_sales)
+        / NULLIF(previous_month_sales, 0), 2)
+        AS month_over_month_growth_pct
+FROM sales_with_previous_month;</code></pre>
+        <div class="code-tags"><span>CTEs</span><span>DATE_TRUNC()</span><span>LAG()</span><span>NULLIF()</span></div>
+      </article>
+      <article class="code-card"><div class="code-head"><b>02 · Top five sellers within each state</b><a href="https://github.com/OnkarDasari/olist-ecommerce-platform/blob/main/sql/analytics/06_top_sellers_by_state.sql" target="_blank" rel="noopener">View source ↗</a></div>
+        <p>Ranks each seller within their state after aggregating sales and distinct orders. The partition resets the ranking for every state.</p>
+        <pre><code>RANK() OVER (
+    PARTITION BY seller_state
+    ORDER BY total_sales DESC
+) AS sales_rank
+
+-- Final filter in the repository query:
+WHERE sales_rank &lt;= 5;</code></pre>
+        <div class="code-tags"><span>CTEs</span><span>RANK()</span><span>PARTITION BY</span></div>
+      </article>
+      <article class="code-card"><div class="code-head"><b>03 · Monthly delivery performance</b><a href="https://github.com/OnkarDasari/olist-ecommerce-platform/blob/main/sql/analytics/03_delivery_performance.sql" target="_blank" rel="noopener">View source ↗</a></div>
+        <p>Uses PostgreSQL aggregate <code>FILTER</code> clauses to count delivery outcomes and calculates the late-delivery rate without dividing by zero.</p>
+        <pre><code>COUNT(*) FILTER (
+    WHERE order_status = 'delivered'
+    AND is_delivered_late = TRUE
+) AS late_orders,
+
+ROUND(
+    100.0 * COUNT(*) FILTER (
+        WHERE order_status = 'delivered'
+        AND is_delivered_late = TRUE
+    ) / NULLIF(
+        COUNT(*) FILTER (
+            WHERE order_status = 'delivered'
+        ), 0
+    ),
+    2
+) AS late_delivery_rate</code></pre>
+        <div class="code-tags"><span>FILTER</span><span>Conditional aggregation</span><span>NULLIF()</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="etl-showcase" class="architecture">
+  <div class="wrap">
+    <div class="section-head"><div><div class="kicker">07 / Python ETL implementation</div><h2>Transformations grounded<br>in the actual pipeline.</h2></div><p class="intro">The excerpts below come from <code>src/etl.py</code> and <code>src/load.py</code>. They show how raw files are read, geolocation is consolidated, delivery metrics are derived, and processed tables are loaded into PostgreSQL staging.</p></div>
+    <div class="code-showcase">
+      <article class="code-card"><div class="code-head"><b>01 · Geolocation aggregation</b><a href="https://github.com/OnkarDasari/olist-ecommerce-platform/blob/main/src/etl.py" target="_blank" rel="noopener">View etl.py ↗</a></div>
+        <p>Instead of dropping repeated ZIP-prefix observations, the ETL calculates representative coordinates using medians and selects the modal city and state.</p>
+        <pre><code>geo_processed = (
+    geo.groupby("geolocation_zip_code_prefix")
+       .agg(
+           latitude=("geolocation_lat", "median"),
+           longitude=("geolocation_lng", "median"),
+           city=("geolocation_city", lambda x: x.mode().iloc[0]),
+           state=("geolocation_state", lambda x: x.mode().iloc[0])
+       )
+       .reset_index()
+       .rename(columns={
+           "geolocation_zip_code_prefix": "zip_code_prefix"
+       })
+)</code></pre>
+        <div class="code-tags"><span>Pandas groupby</span><span>Median</span><span>Mode</span></div>
+      </article>
+      <article class="code-card"><div class="code-head"><b>02 · Delivery metrics and anomaly handling</b><a href="https://github.com/OnkarDasari/olist-ecommerce-platform/blob/main/src/etl.py" target="_blank" rel="noopener">View etl.py ↗</a></div>
+        <p>The pipeline derives delivery duration and delay from timestamps. Negative carrier-handling durations are set to missing, while a separate Boolean flag records the timestamp anomaly.</p>
+        <pre><code>orders["delivery_delay_days"] = (
+    orders["order_delivered_customer_date"]
+    - orders["order_estimated_delivery_date"]
+).dt.total_seconds() / 86400
+
+orders["is_delivered_late"] = (
+    orders["delivery_delay_days"] &gt; 0
+)
+
+orders.loc[
+    orders["carrier_handling_days"] &lt; 0,
+    "carrier_handling_days"
+] = pd.NA
+
+orders["invalid_carrier_timestamp"] = (
+    orders["order_delivered_carrier_date"]
+    &lt; orders["order_purchase_timestamp"]
+)</code></pre>
+        <div class="code-tags"><span>Datetime arithmetic</span><span>Derived metrics</span><span>Anomaly flagging</span></div>
+      </article>
+      <article class="code-card"><div class="code-head"><b>03 · Load processed tables into staging</b><a href="https://github.com/OnkarDasari/olist-ecommerce-platform/blob/main/src/load.py" target="_blank" rel="noopener">View load.py ↗</a></div>
+        <p>SQLAlchemy creates the PostgreSQL connection and Pandas writes each processed CSV to the <code>staging</code> schema.</p>
+        <pre><code>df.to_sql(
+    table_name,
+    engine,
+    schema="staging",
+    if_exists="replace",
+    index=False
+)</code></pre>
+        <div class="code-tags"><span>SQLAlchemy</span><span>PostgreSQL</span><span>Pandas to_sql()</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="decisions">
+  <div class="wrap">
+    <div class="section-head"><div><div class="kicker">08 / Engineering decisions</div><h2>Why the transformations matter.</h2></div><p class="intro">The value is not just moving CSVs into a database. It is making defensible choices about grain, missingness, anomalies and analytical definitions.</p></div>
+    <div class="quality-grid">
+      <article class="quality"><div class="qnum">DECISION 01</div><h3>Preserve ZIP-code identity</h3><p>ZIP prefixes are converted to strings so leading zeros are not lost through numeric interpretation.</p></article>
+      <article class="quality"><div class="qnum">DECISION 02</div><h3>Aggregate geolocation meaningfully</h3><p>Median coordinates and modal city/state provide one representative location per ZIP prefix rather than arbitrary row deletion.</p></article>
+      <article class="quality"><div class="qnum">DECISION 03</div><h3>Do not fabricate missing timestamps</h3><p>Missing approval and delivery timestamps remain NULL where the source does not support a reliable replacement.</p></article>
+      <article class="quality"><div class="qnum">DECISION 04</div><h3>Separate anomaly from business metric</h3><p>Invalid negative carrier-handling duration is nulled for analysis while an explicit flag retains evidence of the anomaly.</p></article>
+      <article class="quality"><div class="qnum">DECISION 05</div><h3>Respect table grain</h3><p>Order items use a composite key of order_id and order_item_id; payments and reviews also use composite keys defined in the DDL.</p></article>
+      <article class="quality"><div class="qnum">DECISION 06</div><h3>Model category translation in product</h3><p>English product-category labels are merged into the product dimension instead of creating a separate translation dimension.</p></article>
+    </div>
+  </div>
+</section>
+
+<section><div class="wrap"><div class="section-head"><div><div class="kicker">09 / Analytical results</div><h2>Delivery performance snapshot</h2></div><p class="intro">The documented delivery classification provides a clear view of completed, delayed and not-delivered orders across the dataset.</p></div><div class="results"><div class="result-card"><h3>Order delivery classification</h3><table class="result-table"><thead><tr><th>Category</th><th>Orders</th><th>Share</th></tr></thead><tbody><tr><td>On Time</td><td>88,652</td><td>89.15%</td></tr><tr><td>Late</td><td>7,826</td><td>7.87%</td></tr><tr><td>Not Delivered</td><td>2,963</td><td>2.98%</td></tr></tbody></table><p class="note">Counts and shares are taken from the repository's documented current analytical results.</p></div><div class="result-card"><h3>Average delivery metrics</h3><table class="result-table"><thead><tr><th>Category</th><th>Delivery days</th><th>Delay days</th></tr></thead><tbody><tr><td>On Time</td><td>10.88</td><td>-13.01</td></tr><tr><td>Late</td><td>31.52</td><td>9.55</td></tr><tr><td>Not Delivered</td><td>N/A</td><td>N/A</td></tr></tbody></table><p class="note">A negative delivery delay means the order arrived before its estimated delivery date.</p></div></div></div></section>
+
+<section id="insights" style="background:#eef4f2"><div class="wrap"><div class="section-head"><div><div class="kicker">10 / What the numbers say</div><h2>Delivery performance, interpreted.</h2></div><p class="intro">A few observations from the documented delivery analysis. These are descriptive findings from this dataset, not causal explanations.</p></div><div class="quality-grid"><article class="quality quality-highlight"><div class="qnum">89.15% · ON TIME</div><h3>Most recorded orders arrived before the estimate</h3><p>88,652 orders are classified as on time. The average delivery time for this group is 10.88 days, with an average delivery delay of −13.01 days.</p></article><article class="quality"><div class="qnum">7.87% · LATE</div><h3>Late deliveries take substantially longer</h3><p>7,826 orders are classified as late. Their average delivery time is 31.52 days and average delay is 9.55 days.</p></article><article class="quality"><div class="qnum">2.98% · NOT DELIVERED</div><h3>Undelivered orders remain visible</h3><p>2,963 orders are classified as not delivered. Keeping this group separate avoids treating undelivered orders as if they had a delivery duration.</p></article></div></div></section>
+
+<section style="background:#f9fbfa"><div class="wrap"><div class="section-head"><div><div class="kicker">11 / Technology stack</div><h2>Tools behind the platform</h2></div><p class="intro">The implementation combines Python-based data preparation with relational data warehousing and analytical SQL.</p></div><div class="stack">
+<div class="tool-card"><h3>Programming & ETL</h3><div class="tags"><span>Python</span><span>Pandas</span><span>NumPy</span><span>SQLAlchemy</span></div></div>
+<div class="tool-card"><h3>Database</h3><div class="tags"><span>PostgreSQL</span><span>Staging</span><span>Dimensional model</span></div></div>
+<div class="tool-card"><h3>SQL analytics</h3><div class="tags"><span>CTEs</span><span>Window functions</span><span>RANK()</span><span>LAG()</span><span>CASE</span><span>FILTER</span></div></div>
+<div class="tool-card"><h3>Development</h3><div class="tags"><span>Jupyter</span><span>Git</span><span>GitHub</span><span>VS Code</span></div></div>
+</div></div></section>
+
+<section class="next"><div class="wrap"><div class="section-head"><div><div class="kicker">12 / Reproducibility</div><h2>Explore the implementation</h2></div><p class="intro">The repository contains the ETL scripts, SQL build and analytics scripts, profiling notebook, quality summaries, data-quality report, and data dictionary.</p></div><div class="next-grid"><div class="next-item"><b>1 · Prepare environment</b>Clone the repository, create a Python virtual environment and install dependencies with <code>pip install -r requirements.txt</code>.</div><div class="next-item"><b>2 · Configure source data and database</b>Place the downloaded Olist CSV files in <code>data/raw/</code>, configure PostgreSQL connection values in the local environment, and create the <code>olist_ecommerce</code> database.</div><div class="next-item"><b>3 · Run Python ETL and load</b>Run <code>python src/etl.py</code>, then <code>python src/load.py</code> to create processed CSVs and load them into the staging schema.</div><div class="next-item"><b>4 · Build database layers</b>Run staging schema creation, then warehouse dimension creation/loading, fact creation/loading, warehouse validation, and finally the seven analytics SQL scripts in the order documented in the README.</div></div><div class="actions" style="margin-top:22px"><a class="btn btn-primary" href="https://github.com/OnkarDasari/olist-ecommerce-platform" target="_blank" rel="noopener">Browse repository ↗</a><a class="btn" style="background:#dcebe8;color:#183d3c" href="https://github.com/OnkarDasari/olist-ecommerce-platform/blob/main/data_quality_report.md" target="_blank" rel="noopener">Read data quality report ↗</a><a class="btn" style="background:#dcebe8;color:#183d3c" href="https://github.com/OnkarDasari/olist-ecommerce-platform/blob/main/src/etl.py" target="_blank" rel="noopener">Inspect ETL code ↗</a></div></div></section>
+
+<section class="cta"><div class="wrap"><div class="kicker">Project by Onkar Dasari</div><h2>Built to make raw data useful.</h2><p>This project demonstrates a practical data engineering workflow: understand the source, make deliberate quality decisions, model the data, and create reusable analytical outputs.</p><div class="actions"><a class="btn btn-primary" href="https://github.com/OnkarDasari/olist-ecommerce-platform" target="_blank" rel="noopener">View on GitHub ↗</a></div></div></section>
+</main><footer>© 2026 Onkar Dasari · Olist E-Commerce Data Engineering & Analytics Platform</footer>
+</body></html>

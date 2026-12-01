@@ -1,0 +1,8 @@
+status_key,status_name
+1,New
+2,In Discovery
+3,In Analysis
+4,In Review
+5,Approved
+6,Delivered
+7,On Hold
